@@ -1,0 +1,44 @@
+services:
+  asya-bot:
+    build:
+      context: .
+      dockerfile: asya/Dockerfile
+    restart: unless-stopped
+    environment:
+      TWITCH_NICK: ${ASYA_TWITCH_NICK:?}
+      TWITCH_CLIENT_ID: ${ASYA_TWITCH_CLIENT_ID:?}
+      TWITCH_CLIENT_SECRET: ${ASYA_TWITCH_CLIENT_SECRET:?}
+      TWITCH_REFRESH_TOKEN: ${ASYA_TWITCH_REFRESH_TOKEN:?}
+      TWITCH_CHANNEL: ${ASYA_TWITCH_CHANNEL:?}
+      NINJAS_API_KEY: ${ASYA_NINJAS_API_KEY:-}
+      DEEPL_API_KEY: ${ASYA_DEEPL_API_KEY:-}
+      COMMANDS_FILE: /data/commands.json
+      TOKEN_STATE_FILE: /data/token-state.json
+      TZ: Europe/Kyiv
+    volumes:
+      - asya-data:/data
+
+  marshall-bot:
+    build:
+      context: .
+      dockerfile: marshall/Dockerfile
+    restart: unless-stopped
+    environment:
+      CLIENT_ID: ${MARSHALL_CLIENT_ID:?}
+      CLIENT_SECRET: ${MARSHALL_CLIENT_SECRET:?}
+      BOT_NICKNAME: ${MARSHALL_BOT_NICKNAME:?}
+      BROADCASTER_NAME: ${MARSHALL_BROADCASTER_NAME:?}
+      TWITCH_ACCESS_TOKEN: ${MARSHALL_TWITCH_ACCESS_TOKEN:?}
+      TWITCH_REFRESH_TOKEN: ${MARSHALL_TWITCH_REFRESH_TOKEN:?}
+      TWITCH_TOKEN_OBTAINED: ${MARSHALL_TWITCH_TOKEN_OBTAINED:-0}
+      TWITCH_EXPIRES_IN: ${MARSHALL_TWITCH_EXPIRES_IN:-0}
+      COMMANDS_FILE: /data/commands.json
+      GAD_GRADES_FILE: /data/gad-grades.json
+      TOKEN_STATE_FILE: /data/token-state.env
+      TZ: Europe/Kyiv
+    volumes:
+      - marshall-data:/data
+
+volumes:
+  asya-data:
+  marshall-data:

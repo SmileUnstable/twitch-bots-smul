@@ -1,0 +1,79 @@
+{
+  "привіт": {
+    "trigger_type": "regex",
+    "response_type": "reply",
+    "response": [
+      "buhhi",
+      "Hiii"
+    ],
+    "active": true,
+    "trigger_regex": "(?i)\\bпривіт\\b"
+  },
+  "пока": {
+    "trigger_type": "regex",
+    "response_type": "reply",
+    "response": [
+      "buhbye",
+      "byeee"
+    ],
+    "active": true,
+    "trigger_regex": "(?i)\\bпока\\b"
+  },
+  "пака": {
+    "trigger_type": "regex",
+    "response_type": "reply",
+    "response": [
+      "buhbye",
+      "byeee"
+    ],
+    "active": true,
+    "trigger_regex": "(?i)\\bпака\\b"
+  },
+  "unxdd": {
+    "trigger_type": "exact",
+    "response_type": "reply",
+    "response": "unxdd",
+    "active": true
+  },
+  "mosin": {
+    "trigger_type": "contains",
+    "response_type": "reply",
+    "response": [
+      "Маєш гарний Mosin",
+      "А ну сховай свій Mosin",
+      "Твій Mosin виглядає небезпечно",
+      "Що це в тебе за Mosin ?"
+    ],
+    "active": true
+  },
+  "дуб": {
+    "trigger_type": "exact",
+    "response_type": "reply",
+    "response": [
+      "А може це ти дуб ? fuh",
+      "Реально дуб",
+      "ну дуб і дуб",
+      "Ти гад кого дубом назвав ? Awkward"
+    ],
+    "active": true
+  },
+  "нт": {
+    "trigger_type": "startswith",
+    "response_type": "reply",
+    "response": "{target} , ти молодець, наступного разу в тебе вийде краще!",
+    "active": true,
+    "default_target": "Денис"
+  },
+  "!лідерборд": {
+    "trigger_type": "exact",
+    "response_type": "reply",
+    "response": "https://www.arenabreakoutinfinite.com/kcdgevent/index.html?lang=en",
+    "active": false
+  },
+  "catbuff": {
+    "trigger_type": "exact",
+    "response_type": "reply",
+    "response": "catBuff",
+    "active": true
+  }
+}

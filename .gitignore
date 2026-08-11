@@ -1,0 +1,6 @@
+.env
+.env.coolify
+asya/.env
+marshall/.env
+__pycache__/
+*.pyc

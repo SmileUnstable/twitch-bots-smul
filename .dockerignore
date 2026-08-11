@@ -1,0 +1,6 @@
+.git
+.env
+**/.env
+dashboard/
+__pycache__/
+*.pyc
