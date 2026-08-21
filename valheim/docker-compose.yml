@@ -1,0 +1,21 @@
+services:
+  valheim:
+    build:
+      context: ..
+      dockerfile: valheim/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 120s
+    environment:
+      VALHEIM_SERVER_NAME: ${VALHEIM_SERVER_NAME:?}
+      VALHEIM_WORLD_NAME: ${VALHEIM_WORLD_NAME:-Dedicated}
+      VALHEIM_SERVER_PASSWORD: ${VALHEIM_SERVER_PASSWORD:?}
+      VALHEIM_PORT: ${VALHEIM_PORT:-2456}
+      VALHEIM_PUBLIC: ${VALHEIM_PUBLIC:-1}
+      VALHEIM_CROSSPLAY: ${VALHEIM_CROSSPLAY:-true}
+      TZ: Europe/Kyiv
+    ports:
+      - "2456:2456/udp"
+      - "2457:2457/udp"
+    volumes:
+      - /data/valheim/server:/server
+      - /data/valheim/data:/data
