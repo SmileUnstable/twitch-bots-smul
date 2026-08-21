@@ -1,4 +1,23 @@
 services:
+  duckdns:
+    image: curlimages/curl:8.15.0
+    restart: unless-stopped
+    environment:
+      DUCKDNS_SUBDOMAIN: ${DUCKDNS_SUBDOMAIN:-padrepopa}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN:?}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          result="$$(curl --fail --silent --show-error "https://www.duckdns.org/update?domains=$${DUCKDNS_SUBDOMAIN}&token=$${DUCKDNS_TOKEN}&ip=" || true)"
+          if [ "$$result" = "OK" ]; then
+            echo "DuckDNS update OK"
+          else
+            echo "DuckDNS update failed"
+          fi
+          sleep 300
+        done
+
   valheim:
     build:
       context: .
